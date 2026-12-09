@@ -54,7 +54,7 @@ async function PlayerContent({ params }: PlayerPageProps) {
       >
         ← Modifier le Riot ID
       </Link>
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+      <section className="rounded-3xl border border-emerald-950/10 bg-white/90 p-6 shadow-xl shadow-emerald-950/5 backdrop-blur-sm sm:p-10">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">
           League of Legends · EUW
         </p>
@@ -69,7 +69,7 @@ async function PlayerContent({ params }: PlayerPageProps) {
             <Link
               key={mode.slug}
               href={`/joueur/${encodeURIComponent(riotId)}/jouer/${mode.slug}`}
-              className="flex min-h-32 flex-col justify-center rounded-2xl border border-slate-200 p-5 transition hover:border-emerald-700 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+              className="flex min-h-32 flex-col justify-center rounded-2xl border border-emerald-950/10 bg-white/70 p-5 transition hover:border-emerald-700 hover:bg-emerald-50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
             >
               <span className="text-lg font-semibold text-slate-950">
                 {mode.title}

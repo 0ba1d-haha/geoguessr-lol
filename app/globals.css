@@ -1,8 +1,40 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: light;
+  --page-background: #f4f7f4;
+  --foreground: #10251d;
+  --focus-ring: #08704f;
+}
+
 body {
   margin: 0;
-  background: #f8fafc;
-  color: #0f172a;
+  min-height: 100%;
+  background-color: var(--page-background);
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgb(16 185 129 / 10%), transparent 34rem),
+    radial-gradient(ellipse at 88% 92%, rgb(15 118 110 / 8%), transparent 32rem);
+  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgb(16 185 129 / 22%);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

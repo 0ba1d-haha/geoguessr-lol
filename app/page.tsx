@@ -3,7 +3,7 @@ import RiotIdForm from "@/components/RiotIdForm";
 export default function Home() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col justify-center px-4 py-10 sm:px-8 sm:py-16">
-      <section className="w-full rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+      <section className="w-full rounded-3xl border border-emerald-950/10 bg-white/90 p-6 shadow-xl shadow-emerald-950/5 backdrop-blur-sm sm:p-10">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">
           League of Legends · EUW
         </p>
