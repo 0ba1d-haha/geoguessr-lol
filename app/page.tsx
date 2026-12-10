@@ -1,6 +1,10 @@
+import Link from "next/link";
 import RiotIdForm from "@/components/RiotIdForm";
+import { getDemoPlayers } from "@/lib/snapshots";
 
 export default function Home() {
+  const demoPlayers = getDemoPlayers();
+
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col justify-center px-4 py-10 sm:px-8 sm:py-16">
       <section className="w-full rounded-3xl border border-emerald-950/10 bg-white/90 p-6 shadow-xl shadow-emerald-950/5 backdrop-blur-sm sm:p-10">
@@ -17,6 +21,27 @@ export default function Home() {
 
         <div className="mt-8 max-w-xl">
           <RiotIdForm />
+        </div>
+        <div className="mt-8 border-t border-emerald-950/10 pt-6">
+          <h2 className="text-sm font-semibold text-slate-800">
+            Ou essaie avec un profil de démonstration
+          </h2>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {demoPlayers.map((player) => (
+              <li key={player.id}>
+                <Link
+                  href={`/joueur/${player.id}`}
+                  className="flex min-h-12 items-center rounded-xl border border-emerald-950/10 bg-white/70 px-4 py-3 text-sm font-semibold text-emerald-900 transition hover:border-emerald-700 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                >
+                  {player.displayName} · {player.riotId.gameName}#
+                  {player.riotId.tagLine}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm text-slate-500">
+            Les profils de démonstration utilisent des événements fictifs.
+          </p>
         </div>
       </section>
     </main>

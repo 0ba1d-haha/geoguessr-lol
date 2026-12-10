@@ -1,6 +1,6 @@
 # FailleGuessr
 
-Squelette d’une application web responsive autour de la localisation d’événements de parties de League of Legends. Les fonctionnalités seront définies avant leur implémentation.
+Application web responsive autour de la localisation d’événements de parties de League of Legends.
 
 ## Stack technique
 
@@ -32,6 +32,12 @@ Ouvrir ensuite http://localhost:3000.
 - `app/` : routes et styles globaux
 - `components/` : composants d’interface
 - `lib/` : logique et services partagés
-- `data/snapshots/` : emplacement réservé aux données de démonstration
+- `data/snapshots/` : profils et événements simulés, importés au build
 
-La clé Riot, lorsqu’elle sera nécessaire, devra rester dans `.env.local` et ne jamais être publiée.
+## Données de démonstration
+
+La page d’accueil propose deux profils fictifs de région EUW. Leurs événements simulés permettent de parcourir les choix « mort » et « kill » sans clé ni appel à l’API Riot. Seuls ces profils possèdent des données dans cette version ; un autre Riot ID affiche un message et des liens vers les démos.
+
+Les données sont dans `data/snapshots/` et leurs types de domaine dans `lib/types.ts`. Elles ne représentent pas des parties réelles. La carte et la manche interactive restent à implémenter.
+
+La future clé Riot devra rester dans `.env.local` et ne jamais être publiée.
