@@ -41,3 +41,9 @@ La page d’accueil propose deux profils fictifs de région EUW. Leurs événeme
 Les données sont dans `data/snapshots/` et leurs types de domaine dans `lib/types.ts`. Elles ne représentent pas des parties réelles. La carte et la manche interactive restent à implémenter.
 
 La future clé Riot devra rester dans `.env.local` et ne jamais être publiée.
+
+## Comparaison des cartes
+
+La route `/cartes` présente une grande carte vectorielle originale, une variante schématique et la vignette PNG officielle `map11` de Data Dragon. Cette dernière est fournie comme image de comparaison, récupérée depuis la version courante de `versions.json`. La grande illustration est redimensionnable sans perte de netteté, mais n’est pas une reproduction fidèle du terrain de League of Legends.
+
+La conversion de coordonnées utilise actuellement une plage approximative de 0 à 15 000 et inverse l’axe Y. Elle reste à valider sur une position connue avant d’être utilisée dans une manche.
