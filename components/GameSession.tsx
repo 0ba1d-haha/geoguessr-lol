@@ -185,7 +185,11 @@ export default function GameSession({
       <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-rift-teal sm:text-sm">
-            {modeTitle[mode]} · {formatRiotId(riotId)}
+            <span>{modeTitle[mode]}</span>
+            <span aria-hidden="true"> · </span>
+            <span className="normal-case tracking-normal text-rift-paper">
+              {formatRiotId(riotId)}
+            </span>
           </p>
           <h1 className="mt-2 text-2xl font-black tracking-tight text-rift-gold-bright sm:text-3xl">
             Où l’événement a-t-il eu lieu ?

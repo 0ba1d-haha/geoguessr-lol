@@ -88,7 +88,10 @@ async function MatchContent({ params, searchParams }: MatchPageProps) {
         </Link>
         <header className="mb-6">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-rift-teal sm:text-sm">
-            Partie de {formatRiotId(riotId)}
+            <span>Partie de </span>
+            <span className="normal-case tracking-normal text-rift-paper">
+              {formatRiotId(riotId)}
+            </span>
           </p>
           <h1 className="mt-2 break-all text-xl font-bold tracking-tight text-rift-gold-bright sm:text-2xl">
             {match.matchId}

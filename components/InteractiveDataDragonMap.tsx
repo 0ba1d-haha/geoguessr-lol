@@ -320,7 +320,7 @@ export default function InteractiveDataDragonMap({
       </div>
       <svg
         ref={svgRef}
-        className="block h-auto w-full touch-none select-none rounded-sm border border-rift-gold/40 bg-rift-bg shadow-[0_16px_40px_-18px_rgba(0,0,0,0.9)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rift-gold"
+        className="mx-auto block h-auto w-[min(100%,max(15rem,calc(100svh_-_16rem)))] touch-none select-none rounded-sm border border-rift-gold/40 bg-rift-bg shadow-[0_16px_40px_-18px_rgba(0,0,0,0.9)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rift-gold"
         viewBox={`0 0 ${VIEWBOX_SIZE} ${VIEWBOX_SIZE}`}
         role="group"
         aria-label="Vignette interactive Data Dragon de la carte Summoner’s Rift"

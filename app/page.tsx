@@ -1,4 +1,3 @@
-import Link from "next/link";
 import RiotIdForm from "@/components/RiotIdForm";
 
 export default function Home() {
@@ -30,12 +29,6 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <Link
-            href="/cartes"
-            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-sm border border-rift-gold/55 bg-rift-bg px-4 font-semibold text-rift-gold transition hover:border-rift-gold hover:bg-rift-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rift-gold"
-          >
-            Voir la carte <span aria-hidden="true">↗</span>
-          </Link>
         </div>
 
         <div className="rounded-xl border border-rift-line bg-rift-raised/70 p-5 sm:p-7">

@@ -55,7 +55,7 @@ Les pages de profil et de jeu nécessitent une clé valide. Sans clé, ou avec u
 
 ## Structure
 
-- `app/` : accueil, profil, jeu, comparaison de cartes et revue d’une partie
+- `app/` : accueil, profil, jeu et revue d’une partie
 - `components/` : formulaire Riot ID, carte interactive et session de jeu
 - `lib/riot.ts` : appels Riot côté serveur, validation des réponses et extraction des événements
 - `lib/map-coordinates.ts` : transformation des coordonnées et calcul du score
