@@ -19,7 +19,7 @@ La carte `map11` de Data Dragon représente la disposition de la Faille vue du d
 - Next.js App Router, React et TypeScript strict.
 - Tailwind CSS v4 pour le style responsive.
 - Riot Games API côté serveur uniquement.
-- Vercel prévu pour l’hébergement.
+- Exécution locale pour la correction.
 
 ## Lancement local
 
@@ -73,9 +73,11 @@ Les appels Match-V5 utilisent le routage régional `europe`. La clé est lue uni
 
 Les matchs hors Summoner’s Rift sont filtrés. Les réponses sont gardées en mémoire deux minutes pour limiter les appels répétés ; le cache est local au processus serveur. Une recherche peut faire jusqu’à douze requêtes si les cinq derniers matchs sont tous sur la Faille. Respecte les limites de Riot (environ 100 requêtes toutes les deux minutes pour une clé de développement) et attends en cas de réponse 429.
 
-## Déploiement
+## Correction en local
 
-Configure `RIOT_API_KEY` comme variable d’environnement serveur sur l’hébergeur, jamais comme variable `NEXT_PUBLIC_*`. Une clé de développement n’est ni durable ni adaptée à un site public. Le déploiement sans données fictives nécessite une clé de production autorisée et un produit enregistré auprès de Riot ; vérifie les [politiques développeur Riot](https://support-developer.riotgames.com/hc/en-us/articles/22698591841939-General-Policies) avant de rendre l’application publique.
+Aucune mise en ligne Vercel n’est prévue pour la correction. Le correcteur crée sa propre clé de développement Riot et la place dans `.env.local`, à la racine du projet, en suivant les étapes de « Lancement local » ci-dessus. Cette clé expire après 24 heures et doit être créée juste avant le test ; ne pas utiliser une clé fournie par l’étudiant ni la partager ou la committer.
+
+Une clé de développement est réservée aux tests locaux, pas à un site public. Une publication publique nécessiterait un produit enregistré et une clé de production approuvée par Riot ; voir les [politiques développeur Riot](https://support-developer.riotgames.com/hc/en-us/articles/22698591841939-General-Policies).
 
 ## Confidentialité et limites
 
