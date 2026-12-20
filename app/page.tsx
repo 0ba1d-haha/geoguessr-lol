@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col justify-center px-4 py-8 sm:px-8 sm:py-12">
       <section className="grid w-full gap-8 overflow-hidden rounded-2xl border border-rift-gold/35 bg-rift-panel/95 p-6 shadow-[0_30px_90px_-28px_rgba(0,0,0,0.8)] backdrop-blur-sm sm:p-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10 lg:p-12">
-        <div className="flex flex-col items-start">
+        <div className="flex min-w-0 flex-col items-start">
           <p className="inline-flex items-center gap-2 rounded-sm border border-rift-gold/40 bg-rift-bg/70 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-rift-gold sm:text-sm">
             <span className="size-2 rounded-full bg-rift-teal shadow-[0_0_12px_rgba(10,200,185,0.8)]" aria-hidden="true" />
             League of Legends · EUW
@@ -31,7 +31,7 @@ export default function Home() {
           </ul>
         </div>
 
-        <div className="rounded-xl border border-rift-line bg-rift-raised/70 p-5 sm:p-7">
+        <div className="min-w-0 rounded-xl border border-rift-line bg-rift-raised/70 p-5 sm:p-7">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-rift-teal sm:text-sm">
             Prêt à jouer ?
           </p>
