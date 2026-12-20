@@ -13,10 +13,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
         <footer className="border-t border-emerald-950/10 bg-white/70 px-4 py-6 text-center text-xs leading-5 text-slate-600 sm:px-8">
           <p>
-            FailleGuessr n’est pas affilié à Riot Games et ne reflète pas les
-            opinions de Riot Games ou des personnes officiellement impliquées.
-            Riot Games et ses propriétés associées sont des marques de Riot
-            Games, Inc.
+            FailleGuessr isn’t endorsed by Riot Games and doesn’t reflect the
+            views or opinions of Riot Games or anyone officially involved in
+            producing or managing Riot Games properties. Riot Games and all
+            associated properties are trademarks or registered trademarks of
+            Riot Games, Inc.
           </p>
           <p className="mt-1">
             Ce site utilise l’API publique de Riot Games et Data Dragon.

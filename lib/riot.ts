@@ -1,5 +1,6 @@
 import "server-only";
 
+import { io } from "next/cache";
 import type {
   EventType,
   GameEvent,
@@ -374,7 +375,10 @@ async function loadPlayerProfile(riotId: RiotId): Promise<PlayerProfile> {
   return { riotId: account.riotId, matches };
 }
 
-export function getPlayerProfile(riotId: RiotId): Promise<PlayerProfile> {
+export async function getPlayerProfile(
+  riotId: RiotId,
+): Promise<PlayerProfile> {
+  await io();
   const cacheKey = `${riotId.gameName.toLocaleLowerCase()}#${riotId.tagLine.toLocaleLowerCase()}`;
   const cached = profileCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) {
@@ -404,7 +408,10 @@ export async function getPlayerMatch(
   const account = await getAccount(riotId);
   const details = await getMatchDetails(matchId);
 
-  if (details.mapId !== SUMMONERS_RIFT_MAP_ID) {
+  if (
+    details.mapId !== SUMMONERS_RIFT_MAP_ID ||
+    details.queueId === 0
+  ) {
     throw new RiotApiError("not-found", 404);
   }
 

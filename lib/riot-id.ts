@@ -25,6 +25,10 @@ export function parseRiotId(value: string): RiotId | null {
 }
 
 export function parseRiotIdRouteSegment(segment: string): RiotId | null {
+  if (segment.includes("#")) {
+    return parseRiotId(segment);
+  }
+
   try {
     return parseRiotId(decodeURIComponent(segment));
   } catch (error) {
