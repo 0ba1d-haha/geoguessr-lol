@@ -23,7 +23,7 @@ export default function FailleMapIllustration({
 
   return (
     <svg
-      className="block h-auto w-full rounded-2xl border border-slate-700/60"
+      className="block h-auto w-full rounded-sm border border-rift-gold/30"
       viewBox="0 0 640 640"
       role="img"
       aria-labelledby={`${idPrefix}-title ${idPrefix}-description`}

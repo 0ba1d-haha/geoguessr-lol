@@ -40,7 +40,7 @@ export default function GamePage(props: GamePageProps) {
     <Suspense
       fallback={
         <main className="mx-auto flex min-h-dvh w-full max-w-3xl items-center px-4 py-10 sm:px-8 sm:py-16">
-          <p role="status" className="text-slate-600">
+          <p role="status" className="text-rift-muted">
             Chargement des événements depuis Riot…
           </p>
         </main>
@@ -71,15 +71,15 @@ async function GameContent({ params }: GamePageProps) {
       <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col justify-center px-4 py-10 sm:px-8 sm:py-16">
         <Link
           href={`/joueur/${encodeURIComponent(formatRiotId(riotId))}`}
-          className="mb-6 inline-flex min-h-11 w-fit items-center font-semibold text-emerald-800 underline-offset-4 hover:underline"
+          className="mb-6 inline-flex min-h-11 w-fit items-center font-semibold text-rift-gold underline-offset-4 hover:underline"
         >
           ← Retour au profil
         </Link>
-        <section className="rounded-3xl border border-amber-300 bg-amber-50 p-6 sm:p-8">
-          <h1 className="text-2xl font-bold text-amber-950">
+        <section className="rounded-xl border border-rift-warning-line bg-rift-warning p-6 sm:p-8">
+          <h1 className="text-2xl font-bold text-rift-gold-bright">
             Impossible de préparer la partie
           </h1>
-          <p className="mt-3 leading-7 text-amber-950">
+          <p className="mt-3 leading-7 text-rift-paper">
             {getRiotApiErrorMessage(apiError)}
           </p>
         </section>

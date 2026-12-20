@@ -88,3 +88,32 @@
 - Les pages d’accueil et de carte ont été contrôlées à 320, 768 et 1280 px ; aucun défilement horizontal n’a été détecté.
 - Le placement au clavier a été vérifié avec les flèches et Entrée ; l’annonce du repère est présente.
 - Un contrôle avec un zoom de page à 200 % n’a pas révélé de débordement horizontal.
+
+## 4. Thème inspiré de League of Legends et des jeux de devinette
+
+### 1. Spécification
+
+- Donner à FailleGuessr une identité plus proche des interfaces de League of Legends et de jeux comme LoLdle ou LoLGuessr.
+- Utiliser un fond bleu nuit, des surfaces contrastées, des détails dorés et le turquoise pour les actions et repères.
+- Appliquer ce thème à l’accueil, aux pages de jeu et de match, à la carte, ainsi qu’aux états de chargement et d’erreur.
+- Garder les styles dans Tailwind et les composants TypeScript/TSX, préserver le clavier, le responsive et la lisibilité.
+- S’inspirer des conventions visuelles sans reprendre les logos ou assets de ces sites.
+
+### 2. Prompt
+
+> « pour le css base toi sur le theme de lol mais encore loldle lolguessr etc »
+
+### 3. Analyse du résultat
+
+| Décision | Résultat et justification |
+| --- | --- |
+| Conservé | Les fonds bleu nuit, les accents or et turquoise, les cartes de jeu contrastées et les titres à empattement donnent une identité plus proche des références. |
+| Corrigé | Les couleurs et états visuels sont cohérents jusque dans les formulaires, la carte, les erreurs, les résultats et le pied de page. |
+| Rejeté | La reprise de logos, polices propriétaires ou autres assets des sites de référence ; seuls les codes visuels généraux sont adaptés. |
+
+### 4. Vérification
+
+- `npm run lint`, `npm run build` et `git diff --check` ont réussi.
+- Accueil et page carte vérifiés aux largeurs 320, 768, 1024 et 1280 px ; pas de défilement horizontal.
+- Contrôle visuel sur mobile et desktop ; placement du repère au clavier et annonce accessible vérifiés.
+- Contrôle de mise à l’échelle à 200 % effectué sur la page carte.

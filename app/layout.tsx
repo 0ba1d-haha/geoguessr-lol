@@ -11,7 +11,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="fr" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
         <div className="flex-1">{children}</div>
-        <footer className="border-t border-emerald-950/10 bg-white/70 px-4 py-6 text-center text-xs leading-5 text-slate-600 sm:px-8">
+        <footer className="border-t border-rift-line/70 bg-rift-bg/90 px-4 py-6 text-center text-xs leading-5 text-rift-muted sm:px-8">
           <p>
             FailleGuessr isn’t endorsed by Riot Games and doesn’t reflect the
             views or opinions of Riot Games or anyone officially involved in

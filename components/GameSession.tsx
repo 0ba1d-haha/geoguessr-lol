@@ -72,18 +72,18 @@ export default function GameSession({
       <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-4 py-8 sm:px-8 sm:py-12">
         <Link
           href={`/joueur/${encodeURIComponent(formatRiotId(riotId))}`}
-          className="mb-6 inline-flex min-h-11 w-fit items-center font-semibold text-emerald-800 underline-offset-4 hover:underline"
+          className="mb-6 inline-flex min-h-11 w-fit items-center font-semibold text-rift-gold underline-offset-4 hover:underline"
         >
           ← Retour au profil
         </Link>
-        <section className="rounded-3xl border border-emerald-950/10 bg-white/90 p-6 shadow-[0_20px_60px_-24px_rgba(6,78,59,0.28)] sm:p-10">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 sm:text-sm">
+        <section className="rounded-2xl border border-rift-gold/35 bg-rift-panel/95 p-6 shadow-[0_30px_90px_-28px_rgba(0,0,0,0.8)] sm:p-10">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-rift-teal sm:text-sm">
             Partie terminée · {modeTitle[mode]}
           </p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">
+          <h1 className="mt-3 text-4xl font-black tracking-tight text-rift-gold-bright sm:text-5xl">
             Bien joué
           </h1>
-          <p className="mt-4 text-3xl font-black tracking-tight text-emerald-800 sm:text-4xl">
+          <p className="mt-4 text-3xl font-black tracking-tight text-rift-gold sm:text-4xl">
             {totalScore.toLocaleString("fr-FR")} /{" "}
             {(results.length * 5_000).toLocaleString("fr-FR")}
           </p>
@@ -91,15 +91,15 @@ export default function GameSession({
             {results.map((result, index) => (
               <li
                 key={result.eventId}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/70 p-4"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rift-line bg-rift-raised/60 p-4"
               >
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-rift-paper">
                   Manche {index + 1}
                 </span>
-                <span className="text-sm text-slate-600">
+                <span className="text-sm text-rift-muted">
                   Écart : {formatDistance(result.distance)}
                 </span>
-                <span className="font-bold text-emerald-800">
+                <span className="font-bold text-rift-teal">
                   {result.score.toLocaleString("fr-FR")} pts
                 </span>
               </li>
@@ -109,13 +109,13 @@ export default function GameSession({
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="min-h-11 rounded-xl bg-emerald-800 px-5 font-semibold text-white hover:bg-emerald-900"
+              className="min-h-11 rounded-sm border border-rift-teal/70 bg-rift-teal px-5 font-bold text-rift-ink transition hover:bg-rift-teal-dark"
             >
               Rejouer
             </button>
             <Link
               href={`/joueur/${encodeURIComponent(formatRiotId(riotId))}`}
-              className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-5 font-semibold text-slate-900 hover:bg-slate-50"
+              className="inline-flex min-h-11 items-center rounded-sm border border-rift-gold/50 px-5 font-semibold text-rift-gold transition hover:bg-rift-raised"
             >
               Changer de mode
             </Link>
@@ -128,16 +128,16 @@ export default function GameSession({
   if (!currentEvent) {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-3xl items-center px-4 py-10 sm:px-8">
-        <section className="w-full rounded-3xl border border-amber-300 bg-amber-50 p-6 shadow-lg shadow-amber-950/5">
-          <h1 className="text-xl font-bold text-amber-950">
+        <section className="w-full rounded-xl border border-rift-warning-line bg-rift-warning p-6 shadow-lg shadow-black/30">
+          <h1 className="text-xl font-bold text-rift-gold-bright">
             Aucun événement à jouer
           </h1>
-          <p className="mt-2 text-amber-900">
+          <p className="mt-2 text-rift-paper">
             Aucun événement disponible pour ce mode.
           </p>
           <Link
             href={`/joueur/${encodeURIComponent(formatRiotId(riotId))}`}
-            className="mt-4 inline-flex min-h-11 items-center font-semibold text-emerald-800 underline"
+            className="mt-4 inline-flex min-h-11 items-center font-semibold text-rift-gold underline"
           >
             Revenir au profil
           </Link>
@@ -178,27 +178,27 @@ export default function GameSession({
     <main className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-4 py-8 sm:px-8 sm:py-12">
       <Link
         href={`/joueur/${encodeURIComponent(formatRiotId(riotId))}`}
-        className="mb-5 inline-flex min-h-11 w-fit items-center font-semibold text-emerald-800 underline-offset-4 hover:underline"
+        className="mb-5 inline-flex min-h-11 w-fit items-center font-semibold text-rift-gold underline-offset-4 hover:underline"
       >
         ← Retour au profil
       </Link>
       <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700 sm:text-sm">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-rift-teal sm:text-sm">
             {modeTitle[mode]} · {formatRiotId(riotId)}
           </p>
-          <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-black tracking-tight text-rift-gold-bright sm:text-3xl">
             Où l’événement a-t-il eu lieu ?
           </h1>
         </div>
-        <p className="rounded-full border border-emerald-900/10 bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-900">
+        <p className="rounded-sm border border-rift-gold/45 bg-rift-panel px-4 py-2 text-sm font-bold text-rift-gold">
           Manche {roundIndex + 1} / {events.length} ·{" "}
           {totalScore.toLocaleString("fr-FR")} pts
         </p>
       </header>
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(18rem,0.8fr)]">
-        <section className="min-w-0 rounded-3xl border border-emerald-950/10 bg-white/90 p-3 shadow-[0_20px_60px_-24px_rgba(6,78,59,0.28)] sm:p-5">
+        <section className="min-w-0 rounded-2xl border border-rift-gold/35 bg-rift-panel/95 p-3 shadow-[0_30px_90px_-28px_rgba(0,0,0,0.8)] sm:p-5">
           <InteractiveDataDragonMap
             guess={guess}
             actualPosition={
@@ -211,34 +211,34 @@ export default function GameSession({
 
         <aside
           aria-live="polite"
-          className="rounded-3xl border border-emerald-950/10 bg-white/90 p-5 shadow-[0_16px_40px_-24px_rgba(6,78,59,0.32)] sm:p-6"
+          className="rounded-2xl border border-rift-line bg-rift-panel/95 p-5 shadow-[0_20px_60px_-32px_rgba(0,0,0,0.9)] sm:p-6"
         >
-          <h2 className="text-xl font-bold text-slate-950">
+          <h2 className="text-xl font-bold text-rift-gold">
             {phase === "guess" ? "Contexte de l’événement" : "Résultat"}
           </h2>
           <dl className="mt-4 space-y-3">
             <div className="flex justify-between gap-3">
-              <dt className="text-slate-600">Événement</dt>
-              <dd className="font-semibold text-slate-950">
+              <dt className="text-rift-muted">Événement</dt>
+              <dd className="font-semibold text-rift-paper">
                 {currentEvent.type === "death" ? "Mort" : "Kill"}
               </dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-slate-600">Champion joué</dt>
-              <dd className="font-semibold text-slate-950">
+              <dt className="text-rift-muted">Champion joué</dt>
+              <dd className="font-semibold text-rift-paper">
                 {currentEvent.playerChampion}
               </dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-slate-600">Minute</dt>
-              <dd className="font-semibold text-slate-950">
+              <dt className="text-rift-muted">Minute</dt>
+              <dd className="font-semibold text-rift-paper">
                 {Math.floor(currentEvent.timestamp / 60_000)}
               </dd>
             </div>
             {currentEvent.opponentChampion && (
               <div className="flex justify-between gap-3">
-                <dt className="text-slate-600">Champion adverse</dt>
-                <dd className="font-semibold text-slate-950">
+                <dt className="text-rift-muted">Champion adverse</dt>
+                <dd className="font-semibold text-rift-paper">
                   {currentEvent.opponentChampion}
                 </dd>
               </div>
@@ -247,15 +247,15 @@ export default function GameSession({
 
           {phase === "guess" ? (
             <>
-              <div className="mt-5 rounded-2xl border border-slate-200/80 bg-slate-50 p-4">
+              <div className="mt-5 rounded-xl border border-rift-line bg-rift-bg/70 p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-semibold text-slate-900">Indices</h3>
-                  <span className="text-xs text-slate-500">
+                  <h3 className="font-semibold text-rift-gold">Indices</h3>
+                  <span className="text-xs text-rift-muted">
                     {hintLevel} / 3 révélés
                   </span>
                 </div>
                 {hintLevel > 0 && (
-                  <ol className="mt-3 space-y-2 text-sm leading-6 text-slate-700">
+                  <ol className="mt-3 space-y-2 text-sm leading-6 text-rift-paper">
                     {Array.from({ length: hintLevel }, (_, index) => (
                       <li key={index}>{getHint(currentEvent.position, index + 1)}</li>
                     ))}
@@ -266,7 +266,7 @@ export default function GameSession({
                 type="button"
                 disabled={hintLevel === 3}
                 onClick={() => setHintLevel((level) => Math.min(3, level + 1))}
-                className="mt-3 min-h-11 w-full rounded-xl border border-emerald-800 px-4 font-semibold text-emerald-900 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-3 min-h-11 w-full rounded-sm border border-rift-gold/55 px-4 font-semibold text-rift-gold transition hover:bg-rift-raised disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {hintLevel === 3 ? "Tous les indices révélés" : "Révéler un indice"}
               </button>
@@ -274,31 +274,31 @@ export default function GameSession({
                 type="button"
                 disabled={!guess}
                 onClick={submitGuess}
-                className="mt-3 min-h-12 w-full rounded-xl bg-emerald-800 px-4 font-semibold text-white hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-3 min-h-12 w-full rounded-sm border border-rift-teal/70 bg-rift-teal px-4 font-bold text-rift-ink transition hover:bg-rift-teal-dark disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Valider ma réponse
               </button>
               {!guess && (
-                <p className="mt-2 text-center text-sm text-slate-600">
+                <p className="mt-2 text-center text-sm text-rift-muted">
                   Place d’abord ton repère sur la carte.
                 </p>
               )}
             </>
           ) : (
-            <div className="mt-5 rounded-xl bg-emerald-50 p-4">
-              <p className="font-semibold text-emerald-950">
+            <div className="mt-5 rounded-xl border border-rift-teal/30 bg-rift-teal/10 p-4">
+              <p className="font-semibold text-rift-teal">
                 {currentResult?.score.toLocaleString("fr-FR")} / 5 000 points
               </p>
-              <p className="mt-1 text-sm text-emerald-900">
+              <p className="mt-1 text-sm text-rift-paper">
                 Écart : {formatDistance(currentResult?.distance ?? 0)}
               </p>
-              <p className="mt-2 text-xs leading-5 text-emerald-900">
+              <p className="mt-2 text-xs leading-5 text-rift-muted">
                 Orange : ta réponse · turquoise : l’événement.
               </p>
               <button
                 type="button"
                 onClick={nextRound}
-                className="mt-4 min-h-11 w-full rounded-xl bg-emerald-800 px-4 font-semibold text-white hover:bg-emerald-900"
+                className="mt-4 min-h-11 w-full rounded-sm border border-rift-teal/70 bg-rift-teal px-4 font-bold text-rift-ink transition hover:bg-rift-teal-dark"
               >
                 {roundIndex + 1 === events.length
                   ? "Voir le récapitulatif"

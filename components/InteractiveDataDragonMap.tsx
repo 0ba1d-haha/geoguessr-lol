@@ -275,7 +275,7 @@ export default function InteractiveDataDragonMap({
           aria-label="Réduire le zoom"
           disabled={view.zoom <= MIN_ZOOM}
           onClick={() => zoomBy(1 / 1.5)}
-          className="min-h-11 min-w-11 rounded-xl border border-slate-300 bg-white text-xl font-semibold text-slate-900 shadow-sm transition hover:border-emerald-700 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="min-h-11 min-w-11 rounded-sm border border-rift-line bg-rift-raised text-xl font-semibold text-rift-gold transition hover:border-rift-gold hover:bg-rift-panel disabled:cursor-not-allowed disabled:opacity-40"
         >
           −
         </button>
@@ -284,12 +284,12 @@ export default function InteractiveDataDragonMap({
           aria-label="Augmenter le zoom"
           disabled={view.zoom >= MAX_ZOOM}
           onClick={() => zoomBy(1.5)}
-          className="min-h-11 min-w-11 rounded-xl border border-slate-300 bg-white text-xl font-semibold text-slate-900 shadow-sm transition hover:border-emerald-700 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="min-h-11 min-w-11 rounded-sm border border-rift-line bg-rift-raised text-xl font-semibold text-rift-gold transition hover:border-rift-gold hover:bg-rift-panel disabled:cursor-not-allowed disabled:opacity-40"
         >
           +
         </button>
         <span
-          className="min-w-16 text-center text-sm font-medium text-slate-700"
+          className="min-w-16 text-center text-sm font-semibold text-rift-paper"
           aria-live="polite"
         >
           {Math.round(view.zoom * 100)} %
@@ -302,7 +302,7 @@ export default function InteractiveDataDragonMap({
             view.offset.x === 0 &&
             view.offset.y === 0
           }
-          className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:border-emerald-700 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="min-h-11 rounded-sm border border-rift-line bg-rift-raised px-3 text-sm font-semibold text-rift-paper transition hover:border-rift-gold hover:bg-rift-panel disabled:cursor-not-allowed disabled:opacity-40"
         >
           Recentrer
         </button>
@@ -313,14 +313,14 @@ export default function InteractiveDataDragonMap({
             setAnnouncement("Repère effacé.");
           }}
           disabled={!guess || !canPlaceGuess}
-          className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:border-emerald-700 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="min-h-11 rounded-sm border border-rift-line bg-rift-raised px-3 text-sm font-semibold text-rift-paper transition hover:border-rift-gold hover:bg-rift-panel disabled:cursor-not-allowed disabled:opacity-40"
         >
           Effacer le repère
         </button>
       </div>
       <svg
         ref={svgRef}
-        className="block h-auto w-full touch-none select-none rounded-2xl border border-slate-900/20 bg-slate-950 shadow-[0_12px_30px_-14px_rgba(15,23,42,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
+        className="block h-auto w-full touch-none select-none rounded-sm border border-rift-gold/40 bg-rift-bg shadow-[0_16px_40px_-18px_rgba(0,0,0,0.9)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rift-gold"
         viewBox={`0 0 ${VIEWBOX_SIZE} ${VIEWBOX_SIZE}`}
         role="group"
         aria-label="Vignette interactive Data Dragon de la carte Summoner’s Rift"
@@ -433,7 +433,7 @@ export default function InteractiveDataDragonMap({
       </svg>
       <p
         id="data-dragon-map-instructions"
-        className="mt-3 text-sm leading-6 text-slate-600"
+        className="mt-3 text-sm leading-6 text-rift-muted"
       >
         Clique pour placer le repère · glisse pour déplacer la carte · molette
         ou boutons pour zoomer. Au clavier : flèches, Entrée pour poser, Échap
