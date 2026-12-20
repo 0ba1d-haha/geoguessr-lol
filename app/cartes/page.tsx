@@ -3,9 +3,8 @@ import InteractiveDataDragonMap from "@/components/InteractiveDataDragonMap";
 import FailleMapIllustration from "@/components/FailleMapIllustration";
 
 export const metadata = {
-  title: "Comparer les cartes | FailleGuessr",
-  description:
-    "Teste la carte officielle Data Dragon et compare deux alternatives SVG.",
+  title: "La carte | FailleGuessr",
+  description: "La carte de la Faille utilisée dans FailleGuessr.",
 };
 
 export default function MapsPage() {
@@ -18,89 +17,73 @@ export default function MapsPage() {
         ← Retour à l’accueil
       </Link>
       <header className="mb-8 max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">
-          Prototype de comparaison
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 sm:text-sm">
+          La carte du jeu
         </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-          Quelle carte pour FailleGuessr ?
+        <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">
+          La Faille
         </h1>
-        <p className="mt-4 text-base leading-7 text-slate-600">
-          Compare la vignette officielle Data Dragon avec deux propositions SVG
-          originales. Teste le zoom, le déplacement et le placement d’un repère
-          sur la carte principale.
+        <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+          La carte officielle de la Faille de l’invocateur.
         </p>
       </header>
 
-      <article className="rounded-3xl border border-emerald-950/10 bg-white/90 p-4 shadow-xl shadow-emerald-950/5 sm:p-6">
+      <article className="rounded-3xl border border-emerald-950/10 bg-white/90 p-3 shadow-[0_20px_60px_-24px_rgba(6,78,59,0.28)] backdrop-blur-sm sm:p-6">
         <div className="grid items-center gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(18rem,0.8fr)]">
           <figure className="mx-auto w-full max-w-4xl">
             <InteractiveDataDragonMap />
             <figcaption className="mt-3 text-center text-sm text-slate-600">
-              Carte officielle Summoner’s Rift, version Data Dragon map 11.
+              Summoner’s Rift · Data Dragon map 11
             </figcaption>
           </figure>
           <div className="p-1 sm:p-3">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">
-              Carte retenue
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 sm:text-sm">
+              Carte officielle
             </p>
-            <h2 className="mt-3 text-2xl font-bold text-slate-950">
-              Vignette officielle Data Dragon
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+              La Faille, vue du dessus
             </h2>
             <p className="mt-4 text-base leading-7 text-slate-600">
-              Cette carte reprend la disposition officielle de la Faille et
-              permet de placer une réponse sur la bonne zone. C’est une vue
-              tactique de toute la carte, pas une capture du terrain jouable.
-            </p>
-            <p className="mt-4 text-sm leading-6 text-slate-600">
-              La source est une image raster : le zoom l’agrandit sans ajouter
-              de détails. Les contrôles et le placement du repère sont des
-              éléments propres à FailleGuessr.
+              Une vue tactique de la carte, pas une capture du terrain en jeu.
             </p>
             <a
               href="https://developer.riotgames.com/docs/lol#data-dragon"
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-emerald-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-800 px-4 text-sm font-semibold text-white transition hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
             >
-              Source officielle Data Dragon
+              Documentation Data Dragon <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
       </article>
 
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
-        <article className="overflow-hidden rounded-3xl border border-emerald-950/10 bg-white/90 p-4 shadow-lg shadow-emerald-950/5 sm:p-5">
+        <article className="overflow-hidden rounded-3xl border border-emerald-950/10 bg-white/80 p-4 shadow-lg shadow-emerald-950/5 sm:p-5">
           <h2 className="text-lg font-bold text-slate-950">
-            Alternative — mini-carte SVG schématique
+            Autre piste · mini-carte
           </h2>
           <figure className="mt-4">
             <FailleMapIllustration variant="minimap" />
             <figcaption className="mt-3 text-sm leading-6 text-slate-600">
-              Une lecture tactique épurée de toute la carte. Très légère et
-              facile à annoter, mais moins détaillée et moins immersive.
+              Une version schématique et épurée.
             </figcaption>
           </figure>
         </article>
 
-        <article className="overflow-hidden rounded-3xl border border-emerald-950/10 bg-white/90 p-4 shadow-lg shadow-emerald-950/5 sm:p-5">
+        <article className="overflow-hidden rounded-3xl border border-emerald-950/10 bg-white/80 p-4 shadow-lg shadow-emerald-950/5 sm:p-5">
           <h2 className="text-lg font-bold text-slate-950">
-            Alternative — carte vectorielle originale
+            Autre piste · carte originale
           </h2>
           <figure className="mt-4">
             <FailleMapIllustration variant="full" />
             <figcaption className="mt-3 text-sm leading-6 text-slate-600">
-              Concept dessiné pour FailleGuessr : il ne correspond pas à la
-              géographie réelle de Summoner’s Rift.
+              Illustration originale, sans lien avec le terrain réel.
             </figcaption>
           </figure>
         </article>
       </div>
 
-      <p className="mt-6 rounded-2xl border border-emerald-950/10 bg-white/70 p-4 text-sm leading-6 text-slate-600">
-        La conversion directe des coordonnées Riot vers les pixels de cette
-        vignette est approximative ; les scores de jeu utilisent actuellement
-        les coordonnées brutes de Riot.
-      </p>
     </main>
   );
 }

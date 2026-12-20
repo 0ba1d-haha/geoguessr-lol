@@ -25,9 +25,17 @@ La carte `map11` de Data Dragon représente la disposition de la Faille vue du d
 
 Prérequis : Node.js 20.9 ou supérieur et npm.
 
-1. Crée une clé de développement dans le [portail développeur Riot](https://developer.riotgames.com/). Une clé de développement expire après 24 heures.
-2. Copie `.env.example` vers `.env.local` et renseigne `RIOT_API_KEY` avec ta clé. Ne partage jamais ce fichier et ne le committe pas.
-3. Installe les dépendances et démarre l’application :
+1. Ouvre le [portail développeur Riot](https://developer.riotgames.com/) et connecte-toi avec un compte Riot. Le portail crée une clé de développement pour ce compte ; consulte le [guide du portail](https://developer.riotgames.com/docs/portal) si besoin.
+2. Copie la clé affichée dans le portail. Elle expire au bout de 24 heures. Pour corriger le projet, crée ou renouvelle ta propre clé juste avant le test ; n’utilise pas une clé transmise par l’étudiant.
+3. Dans le dossier du projet, copie `.env.example` vers `.env.local` et ajoute la clé :
+
+```env
+RIOT_API_KEY=ta-cle-de-developpement
+```
+
+Ne partage pas ce fichier et ne le committe pas. Si la clé a expiré, génère-en une nouvelle dans le portail, remplace sa valeur dans `.env.local`, puis redémarre le serveur.
+
+4. Installe les dépendances et démarre l’application :
 
 ```powershell
 npm install
@@ -36,7 +44,7 @@ npm run dev
 
 Ouvre http://localhost:3000.
 
-Sans clé valide, les pages de profil et de jeu affichent une erreur explicite ; elles ne basculent pas vers des données de démonstration.
+Les pages de profil et de jeu nécessitent une clé valide. Sans clé, ou avec une clé expirée, elles affichent une erreur explicite ; elles ne basculent pas vers des données de démonstration.
 
 ## Commandes
 

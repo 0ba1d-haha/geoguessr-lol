@@ -123,16 +123,15 @@ function PlayerDashboard({ profile }: { profile: PlayerProfile }) {
       >
         ← Modifier le Riot ID
       </Link>
-      <section className="rounded-3xl border border-emerald-950/10 bg-white/90 p-6 shadow-xl sm:p-10">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">
-          Parties récentes · Europe
+      <section className="rounded-3xl border border-emerald-950/10 bg-white/90 p-6 shadow-[0_20px_60px_-24px_rgba(6,78,59,0.28)] backdrop-blur-sm sm:p-10">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 sm:text-sm">
+          Profil joueur · EUW
         </p>
         <h1 className="mt-3 break-words text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
           {formatRiotId(profile.riotId)}
         </h1>
         <p className="mt-3 leading-7 text-slate-600">
-          Choisis le type d’événement à retrouver. Les données affichées
-          proviennent des parties récentes de Summoner’s Rift.
+          Choisis ton mode de jeu.
         </p>
 
         <div className="mt-7 grid gap-4 md:grid-cols-3">
@@ -148,15 +147,15 @@ function PlayerDashboard({ profile }: { profile: PlayerProfile }) {
               <Link
                 key={mode.slug}
                 href={`${profilePath}/jouer/${mode.slug}`}
-                className="flex min-h-40 flex-col justify-center rounded-2xl border border-emerald-950/10 bg-white/70 p-5 transition hover:border-emerald-700 hover:bg-emerald-50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                className="flex min-h-40 flex-col justify-center rounded-2xl border border-emerald-950/10 bg-white/80 p-5 transition duration-200 hover:-translate-y-1 hover:border-emerald-700 hover:bg-emerald-50 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 motion-reduce:transform-none"
               >
-                <span className="text-lg font-semibold text-slate-950">
+                <span className="text-xl font-bold tracking-tight text-slate-950">
                   {mode.title}
                 </span>
                 <span className="mt-2 text-sm leading-6 text-slate-600">
                   {mode.description}
                 </span>
-                <span className="mt-4 text-sm font-medium text-emerald-800">
+                <span className="mt-4 text-sm font-semibold text-emerald-800">
                   {eventCount} {eventCount === 1 ? "événement" : "événements"}
                 </span>
               </Link>
@@ -166,7 +165,7 @@ function PlayerDashboard({ profile }: { profile: PlayerProfile }) {
 
         <section className="mt-8 border-t border-slate-200 pt-6">
           <h2 className="text-lg font-bold text-slate-950">
-            Parties Summoner’s Rift chargées
+            Parties récentes
           </h2>
           <ul className="mt-3 divide-y divide-slate-200">
             {matches.map((match) => (

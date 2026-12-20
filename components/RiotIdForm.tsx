@@ -26,11 +26,11 @@ export default function RiotIdForm() {
   }
 
   return (
-    <form className="flex flex-col gap-3" onSubmit={handleSubmit} noValidate>
+    <form className="mt-5 flex flex-col gap-3" onSubmit={handleSubmit} noValidate>
       <label htmlFor="riot-id" className="text-sm font-semibold text-slate-800">
         Ton Riot ID
       </label>
-      <p className="text-sm text-slate-600">Format attendu : pseudo#tag</p>
+      <p className="-mt-2 text-sm text-slate-600">Au format pseudo#tag</p>
       <div className="flex flex-col gap-3 sm:flex-row">
         <input
           id="riot-id"
@@ -38,7 +38,7 @@ export default function RiotIdForm() {
           type="text"
           required
           autoComplete="username"
-          placeholder="Ex. Joueur#EUW"
+          placeholder="Joueur#EUW"
           value={riotId}
           onChange={(event) => {
             setRiotId(event.target.value);
@@ -46,13 +46,13 @@ export default function RiotIdForm() {
           }}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? "riot-id-error" : undefined}
-          className="min-h-12 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-950 outline-none transition focus-visible:border-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-700"
+          className="min-h-12 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-950 shadow-sm outline-none transition placeholder:text-slate-400 focus-visible:border-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-700"
         />
         <button
           type="submit"
-          className="min-h-12 rounded-xl bg-emerald-800 px-6 font-semibold text-white transition hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+          className="min-h-12 rounded-xl bg-emerald-800 px-6 font-semibold text-white shadow-sm transition hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
         >
-          Continuer
+          Charger mes parties
         </button>
       </div>
       <p
@@ -62,9 +62,8 @@ export default function RiotIdForm() {
       >
         {error}
       </p>
-      <p className="text-sm text-slate-500">
-        Les parties récentes de la Faille seront chargées depuis l’API officielle
-        de Riot. Ta clé API reste sur le serveur et n’est jamais demandée ici.
+      <p className="text-sm leading-6 text-slate-500">
+        Les parties sont chargées depuis l’API Riot. La clé reste côté serveur.
       </p>
     </form>
   );

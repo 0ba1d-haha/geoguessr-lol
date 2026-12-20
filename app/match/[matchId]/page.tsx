@@ -87,13 +87,13 @@ async function MatchContent({ params, searchParams }: MatchPageProps) {
           ← Retour au profil
         </Link>
         <header className="mb-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">
-            Revoir une partie · {formatRiotId(riotId)}
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700 sm:text-sm">
+            Partie de {formatRiotId(riotId)}
           </p>
-          <h1 className="mt-2 break-all text-2xl font-bold text-slate-950 sm:text-3xl">
+          <h1 className="mt-2 break-all text-xl font-bold tracking-tight text-slate-950 sm:text-2xl">
             {match.matchId}
           </h1>
-          <p className="mt-2 text-slate-600">
+          <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
             {match.playerChampion} · {match.kills}/{match.deaths}/
             {match.assists} · {match.win ? "Victoire" : "Défaite"} ·{" "}
             {new Date(match.gameCreation).toLocaleString("fr-FR")}
@@ -101,7 +101,7 @@ async function MatchContent({ params, searchParams }: MatchPageProps) {
         </header>
 
         <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(18rem,0.8fr)]">
-          <section className="min-w-0 rounded-3xl border border-emerald-950/10 bg-white/90 p-3 shadow-xl sm:p-5">
+          <section className="min-w-0 rounded-3xl border border-emerald-950/10 bg-white/90 p-3 shadow-[0_20px_60px_-24px_rgba(6,78,59,0.28)] sm:p-5">
             {events.length > 0 ? (
               <>
                 <InteractiveDataDragonMap
@@ -109,19 +109,17 @@ async function MatchContent({ params, searchParams }: MatchPageProps) {
                   canPlaceGuess={false}
                 />
                 <p className="mt-3 text-sm text-slate-600">
-                  Turquoise : {deaths} morts et {kills} kills enregistrés avec
-                  une position.
+                  Points turquoise : {deaths} morts · {kills} kills
                 </p>
               </>
             ) : (
               <p className="rounded-xl bg-amber-50 p-4 text-amber-950">
-                Cette partie ne contient aucun événement de champion avec une
-                position exploitable.
+                Aucun événement de champion avec une position à afficher.
               </p>
             )}
           </section>
 
-          <section className="rounded-3xl border border-emerald-950/10 bg-white/90 p-5 shadow-lg sm:p-6">
+          <section className="rounded-3xl border border-emerald-950/10 bg-white/90 p-5 shadow-[0_16px_40px_-24px_rgba(6,78,59,0.32)] sm:p-6">
             <h2 className="text-xl font-bold text-slate-950">
               Événements de la partie
             </h2>
@@ -133,7 +131,7 @@ async function MatchContent({ params, searchParams }: MatchPageProps) {
                 {events.map((event) => (
                   <li
                     key={event.id}
-                    className="rounded-xl border border-slate-200 p-4"
+                    className="rounded-2xl border border-slate-200 bg-white/70 p-4"
                   >
                     <p className="font-semibold text-slate-950">
                       {event.type === "death" ? "Mort" : "Kill"} ·{" "}
@@ -145,17 +143,12 @@ async function MatchContent({ params, searchParams }: MatchPageProps) {
                         ? ` contre ${event.opponentChampion}`
                         : ""}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      x={Math.round(event.position.x)}, y=
-                      {Math.round(event.position.y)}
-                    </p>
                   </li>
                 ))}
               </ol>
             ) : (
               <p className="mt-4 text-sm leading-6 text-slate-600">
-                La timeline ne fournit pas de position de mort ou de kill pour
-                cette partie.
+                Aucun événement avec une position dans cette partie.
               </p>
             )}
           </section>

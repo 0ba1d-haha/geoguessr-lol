@@ -76,14 +76,14 @@ export default function GameSession({
         >
           ← Retour au profil
         </Link>
-        <section className="rounded-3xl border border-emerald-950/10 bg-white/90 p-6 shadow-xl sm:p-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">
+        <section className="rounded-3xl border border-emerald-950/10 bg-white/90 p-6 shadow-[0_20px_60px_-24px_rgba(6,78,59,0.28)] sm:p-10">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 sm:text-sm">
             Partie terminée · {modeTitle[mode]}
           </p>
-          <h1 className="mt-3 text-3xl font-bold text-slate-950">
-            Ton résultat
+          <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">
+            Bien joué
           </h1>
-          <p className="mt-3 text-2xl font-bold text-emerald-800">
+          <p className="mt-4 text-3xl font-black tracking-tight text-emerald-800 sm:text-4xl">
             {totalScore.toLocaleString("fr-FR")} /{" "}
             {(results.length * 5_000).toLocaleString("fr-FR")}
           </p>
@@ -91,7 +91,7 @@ export default function GameSession({
             {results.map((result, index) => (
               <li
                 key={result.eventId}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-4"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/70 p-4"
               >
                 <span className="font-semibold text-slate-900">
                   Manche {index + 1}
@@ -128,13 +128,12 @@ export default function GameSession({
   if (!currentEvent) {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-3xl items-center px-4 py-10 sm:px-8">
-        <section className="w-full rounded-3xl border border-amber-300 bg-amber-50 p-6">
+        <section className="w-full rounded-3xl border border-amber-300 bg-amber-50 p-6 shadow-lg shadow-amber-950/5">
           <h1 className="text-xl font-bold text-amber-950">
             Aucun événement à jouer
           </h1>
           <p className="mt-2 text-amber-900">
-            Les parties récentes ne contiennent aucun événement exploitable pour
-            ce mode.
+            Aucun événement disponible pour ce mode.
           </p>
           <Link
             href={`/joueur/${encodeURIComponent(formatRiotId(riotId))}`}
@@ -184,22 +183,22 @@ export default function GameSession({
         ← Retour au profil
       </Link>
       <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">
+        <div className="min-w-0">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700 sm:text-sm">
             {modeTitle[mode]} · {formatRiotId(riotId)}
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">
+          <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
             Où l’événement a-t-il eu lieu ?
           </h1>
         </div>
-        <p className="rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-900">
+        <p className="rounded-full border border-emerald-900/10 bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-900">
           Manche {roundIndex + 1} / {events.length} ·{" "}
           {totalScore.toLocaleString("fr-FR")} pts
         </p>
       </header>
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(18rem,0.8fr)]">
-        <section className="min-w-0 rounded-3xl border border-emerald-950/10 bg-white/90 p-3 shadow-xl sm:p-5">
+        <section className="min-w-0 rounded-3xl border border-emerald-950/10 bg-white/90 p-3 shadow-[0_20px_60px_-24px_rgba(6,78,59,0.28)] sm:p-5">
           <InteractiveDataDragonMap
             guess={guess}
             actualPosition={
@@ -212,7 +211,7 @@ export default function GameSession({
 
         <aside
           aria-live="polite"
-          className="rounded-3xl border border-emerald-950/10 bg-white/90 p-5 shadow-lg sm:p-6"
+          className="rounded-3xl border border-emerald-950/10 bg-white/90 p-5 shadow-[0_16px_40px_-24px_rgba(6,78,59,0.32)] sm:p-6"
         >
           <h2 className="text-xl font-bold text-slate-950">
             {phase === "guess" ? "Contexte de l’événement" : "Résultat"}
@@ -248,7 +247,7 @@ export default function GameSession({
 
           {phase === "guess" ? (
             <>
-              <div className="mt-5 rounded-xl bg-slate-50 p-4">
+              <div className="mt-5 rounded-2xl border border-slate-200/80 bg-slate-50 p-4">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="font-semibold text-slate-900">Indices</h3>
                   <span className="text-xs text-slate-500">
@@ -294,8 +293,7 @@ export default function GameSession({
                 Écart : {formatDistance(currentResult?.distance ?? 0)}
               </p>
               <p className="mt-2 text-xs leading-5 text-emerald-900">
-                Le repère orange montre ta réponse ; le turquoise indique le lieu
-                réel. Les coordonnées de carte sont approximatives.
+                Orange : ta réponse · turquoise : l’événement.
               </p>
               <button
                 type="button"
