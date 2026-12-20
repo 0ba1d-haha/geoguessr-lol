@@ -38,12 +38,14 @@ Ouvrir ensuite http://localhost:3000.
 
 La page d’accueil propose deux profils fictifs de région EUW. Leurs événements simulés permettent de parcourir les choix « mort » et « kill » sans clé ni appel à l’API Riot. Seuls ces profils possèdent des données dans cette version ; un autre Riot ID affiche un message et des liens vers les démos.
 
-Les données sont dans `data/snapshots/` et leurs types de domaine dans `lib/types.ts`. Elles ne représentent pas des parties réelles. La carte et la manche interactive restent à implémenter.
+Les données sont dans `data/snapshots/` et leurs types de domaine dans `lib/types.ts`. Elles ne représentent pas des parties réelles. La route `/cartes` propose un prototype interactif ; la manche de jeu reste à implémenter.
 
 La future clé Riot devra rester dans `.env.local` et ne jamais être publiée.
 
 ## Comparaison des cartes
 
-La route `/cartes` présente une grande carte vectorielle originale, une variante schématique et la vignette PNG officielle `map11` de Data Dragon. Cette dernière est fournie comme image de comparaison, récupérée depuis la version courante de `versions.json`. La grande illustration est redimensionnable sans perte de netteté, mais n’est pas une reproduction fidèle du terrain de League of Legends.
+La route `/cartes` utilise la vignette PNG officielle `map11` de Data Dragon comme carte interactive principale ; deux propositions SVG originales restent visibles comme alternatives. L’image, récupérée depuis la version courante de `versions.json`, permet de zoomer, de se déplacer et de placer un repère à la souris, au toucher ou au clavier. Le repère ne calcule pas encore de score et n’est pas lié à un événement réel.
 
-La conversion de coordonnées utilise actuellement une plage approximative de 0 à 15 000 et inverse l’axe Y. Elle reste à valider sur une position connue avant d’être utilisée dans une manche.
+La conversion de coordonnées utilisée par les alternatives SVG repose sur une plage approximative de 0 à 15 000 et inverse l’axe Y. Elle reste à valider sur une position connue avant d’être utilisée dans une manche.
+
+Riot indique que Data Dragon est utilisable par les développeurs tiers, mais exige l’enregistrement des produits et le respect de ses politiques. L’utilisation de l’image ne constitue pas une validation du produit par Riot ; vérifier les règles applicables avant le déploiement public.
