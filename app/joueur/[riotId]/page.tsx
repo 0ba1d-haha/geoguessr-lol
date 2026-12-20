@@ -1,9 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import DemoUnavailable from "@/components/DemoUnavailable";
-import { getDemoEventsForMode, getDemoPlayerById, getDemoPlayerByRiotId } from "@/lib/snapshots";
-import type { DemoPlayer, GameMode } from "@/lib/types";
+import { getPlayerProfile, getRiotApiErrorMessage, RiotApiError } from "@/lib/riot";
+import type { GameMode, PlayerProfile } from "@/lib/types";
 import { formatRiotId, parseRiotIdRouteSegment } from "@/lib/riot-id";
 
 type PlayerPageProps = {
@@ -13,13 +12,18 @@ type PlayerPageProps = {
 const modes = [
   {
     slug: "morts",
-    title: "Deviner une mort",
-    description: "Où es-tu tombé au combat ?",
+    title: "Mes morts",
+    description: "Retrouve les lieux où ton champion a été éliminé.",
   },
   {
     slug: "kills",
-    title: "Deviner un kill",
-    description: "Où as-tu éliminé un adversaire ?",
+    title: "Mes kills",
+    description: "Retrouve les lieux où tu as éliminé un adversaire.",
+  },
+  {
+    slug: "mixte",
+    title: "Mode mixte",
+    description: "Mélange tes morts et tes éliminations.",
   },
 ] as const satisfies readonly {
   slug: GameMode;
@@ -33,7 +37,7 @@ export default function PlayerPage(props: PlayerPageProps) {
       fallback={
         <main className="mx-auto flex min-h-dvh w-full max-w-5xl items-center px-4 py-10 sm:px-8 sm:py-16">
           <p role="status" className="text-slate-600">
-            Chargement du profil…
+            Chargement des parties depuis Riot…
           </p>
         </main>
       }
@@ -45,81 +49,161 @@ export default function PlayerPage(props: PlayerPageProps) {
 
 async function PlayerContent({ params }: PlayerPageProps) {
   const { riotId: routeSegment } = await params;
-  const demoPlayer = getDemoPlayerById(routeSegment);
+  const riotId = parseRiotIdRouteSegment(routeSegment);
 
-  if (demoPlayer) {
-    return <PlayerDashboard player={demoPlayer} />;
+  if (!riotId) notFound();
+
+  let profile: PlayerProfile | null = null;
+  let apiError: RiotApiError | null = null;
+  try {
+    profile = await getPlayerProfile(riotId);
+  } catch (error) {
+    if (!(error instanceof RiotApiError)) throw error;
+    apiError = error;
   }
 
-  const parsedRiotId = parseRiotIdRouteSegment(routeSegment);
-
-  if (!parsedRiotId) {
-    notFound();
+  if (apiError) {
+    return (
+      <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col justify-center px-4 py-10 sm:px-8 sm:py-16">
+        <Link
+          href="/"
+          className="mb-6 inline-flex min-h-11 w-fit items-center font-semibold text-emerald-800 underline-offset-4 hover:underline"
+        >
+          ← Modifier le Riot ID
+        </Link>
+        <section
+          className="rounded-3xl border border-amber-300 bg-amber-50 p-6 sm:p-8"
+          aria-labelledby="riot-error-title"
+        >
+          <h1
+            id="riot-error-title"
+            className="text-2xl font-bold text-amber-950"
+          >
+            Impossible de charger ce profil
+          </h1>
+          <p className="mt-3 break-words leading-7 text-amber-950">
+            {getRiotApiErrorMessage(apiError)}
+          </p>
+          <p className="mt-3 text-sm text-amber-900">
+            L’identifiant recherché : {formatRiotId(riotId)}
+          </p>
+        </section>
+      </main>
+    );
   }
 
-  const player = getDemoPlayerByRiotId(parsedRiotId);
-
-  if (!player) {
-    return <DemoUnavailable riotId={formatRiotId(parsedRiotId)} />;
+  if (!profile) {
+    throw new Error("Le profil Riot est absent sans erreur API associée.");
   }
 
-  return <PlayerDashboard player={player} />;
+  return <PlayerDashboard profile={profile} />;
 }
 
-function PlayerDashboard({ player }: { player: DemoPlayer }) {
-  const deathCount = getDemoEventsForMode(player, "morts").length;
-  const killCount = getDemoEventsForMode(player, "kills").length;
+function PlayerDashboard({ profile }: { profile: PlayerProfile }) {
+  const matches = profile.matches;
+  const eventCounts = {
+    morts: matches.reduce(
+      (count, match) =>
+        count + match.events.filter((event) => event.type === "death").length,
+      0,
+    ),
+    kills: matches.reduce(
+      (count, match) =>
+        count + match.events.filter((event) => event.type === "kill").length,
+      0,
+    ),
+  };
+  const profilePath = `/joueur/${encodeURIComponent(formatRiotId(profile.riotId))}`;
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col justify-center px-4 py-10 sm:px-8 sm:py-16">
+    <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-4 py-8 sm:px-8 sm:py-12">
       <Link
         href="/"
-        className="mb-8 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-emerald-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800"
+        className="mb-6 inline-flex min-h-11 w-fit items-center font-semibold text-emerald-800 underline-offset-4 hover:underline"
       >
         ← Modifier le Riot ID
       </Link>
-      <section className="rounded-3xl border border-emerald-950/10 bg-white/90 p-6 shadow-xl shadow-emerald-950/5 backdrop-blur-sm sm:p-10">
+      <section className="rounded-3xl border border-emerald-950/10 bg-white/90 p-6 shadow-xl sm:p-10">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">
-          Profil de démonstration · EUW
+          Parties récentes · Europe
         </p>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-          Bonjour {player.displayName}
+        <h1 className="mt-3 break-words text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+          {formatRiotId(profile.riotId)}
         </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Riot ID : {formatRiotId(player.riotId)}
+        <p className="mt-3 leading-7 text-slate-600">
+          Choisis le type d’événement à retrouver. Les données affichées
+          proviennent des parties récentes de Summoner’s Rift.
         </p>
-        <p className="mt-4 text-base leading-7 text-slate-600">
-          Choisis le type d’événement que tu veux retrouver. Les données de ces
-          profils sont simulées.
-        </p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+
+        <div className="mt-7 grid gap-4 md:grid-cols-3">
           {modes.map((mode) => {
-            const eventCount = getDemoEventsForMode(player, mode.slug).length;
+            const eventCount =
+              mode.slug === "morts"
+                ? eventCounts.morts
+                : mode.slug === "kills"
+                  ? eventCounts.kills
+                  : eventCounts.morts + eventCounts.kills;
 
             return (
               <Link
                 key={mode.slug}
-                href={`/joueur/${player.id}/jouer/${mode.slug}`}
-                className="flex min-h-36 flex-col justify-center rounded-2xl border border-emerald-950/10 bg-white/70 p-5 transition hover:border-emerald-700 hover:bg-emerald-50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                href={`${profilePath}/jouer/${mode.slug}`}
+                className="flex min-h-40 flex-col justify-center rounded-2xl border border-emerald-950/10 bg-white/70 p-5 transition hover:border-emerald-700 hover:bg-emerald-50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
               >
                 <span className="text-lg font-semibold text-slate-950">
                   {mode.title}
                 </span>
-                <span className="mt-2 text-sm text-slate-600">
+                <span className="mt-2 text-sm leading-6 text-slate-600">
                   {mode.description}
                 </span>
                 <span className="mt-4 text-sm font-medium text-emerald-800">
-                  {eventCount} événements simulés · {player.matches.length}{" "}
-                  parties
+                  {eventCount} {eventCount === 1 ? "événement" : "événements"}
                 </span>
               </Link>
             );
           })}
         </div>
-        <p className="mt-6 text-sm text-slate-500">
-          Source : snapshots de démonstration fictifs, aucune requête Riot.
-          {` ${deathCount + killCount} événements disponibles au total.`}
-        </p>
+
+        <section className="mt-8 border-t border-slate-200 pt-6">
+          <h2 className="text-lg font-bold text-slate-950">
+            Parties Summoner’s Rift chargées
+          </h2>
+          <ul className="mt-3 divide-y divide-slate-200">
+            {matches.map((match) => (
+              <li
+                key={match.matchId}
+                className="flex flex-wrap items-center justify-between gap-3 py-4"
+              >
+                <div>
+                  <p className="font-semibold text-slate-950">
+                    {match.playerChampion} ·{" "}
+                    {match.kills}/{match.deaths}/{match.assists}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-600">
+                    {new Date(match.gameCreation).toLocaleDateString("fr-FR")} ·{" "}
+                    {Math.floor(match.gameDuration / 60)} min ·{" "}
+                    {match.events.length} événements
+                  </p>
+                </div>
+                <span
+                  className={`rounded-full px-3 py-1 text-sm font-semibold ${
+                    match.win
+                      ? "bg-emerald-100 text-emerald-900"
+                      : "bg-slate-100 text-slate-700"
+                  }`}
+                >
+                  {match.win ? "Victoire" : "Défaite"}
+                </span>
+                <Link
+                  href={`/match/${encodeURIComponent(match.matchId)}?riotId=${encodeURIComponent(formatRiotId(profile.riotId))}`}
+                  className="inline-flex min-h-11 items-center font-semibold text-emerald-800 underline-offset-4 hover:underline"
+                >
+                  Revoir la partie
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </section>
     </main>
   );

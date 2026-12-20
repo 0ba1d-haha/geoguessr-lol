@@ -1,7 +1,6 @@
 import Link from "next/link";
 import InteractiveDataDragonMap from "@/components/InteractiveDataDragonMap";
 import FailleMapIllustration from "@/components/FailleMapIllustration";
-import { getDemoEventsForMode, getDemoPlayerById } from "@/lib/snapshots";
 
 export const metadata = {
   title: "Comparer les cartes | FailleGuessr",
@@ -9,21 +8,7 @@ export const metadata = {
     "Teste la carte officielle Data Dragon et compare deux alternatives SVG.",
 };
 
-const demoPlayer = getDemoPlayerById("demo-1");
-
-if (!demoPlayer) {
-  throw new Error("Le profil de démonstration utilisé pour les cartes est absent.");
-}
-
-const sampleEvent = getDemoEventsForMode(demoPlayer, "morts")[0];
-
-if (!sampleEvent) {
-  throw new Error("Aucun événement de démonstration disponible pour les cartes.");
-}
-
 export default function MapsPage() {
-  const position = sampleEvent.event.position;
-
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-4 py-8 sm:px-8 sm:py-12">
       <Link
@@ -89,7 +74,7 @@ export default function MapsPage() {
             Alternative — mini-carte SVG schématique
           </h2>
           <figure className="mt-4">
-            <FailleMapIllustration position={position} variant="minimap" />
+            <FailleMapIllustration variant="minimap" />
             <figcaption className="mt-3 text-sm leading-6 text-slate-600">
               Une lecture tactique épurée de toute la carte. Très légère et
               facile à annoter, mais moins détaillée et moins immersive.
@@ -102,7 +87,7 @@ export default function MapsPage() {
             Alternative — carte vectorielle originale
           </h2>
           <figure className="mt-4">
-            <FailleMapIllustration position={position} variant="full" />
+            <FailleMapIllustration variant="full" />
             <figcaption className="mt-3 text-sm leading-6 text-slate-600">
               Concept dessiné pour FailleGuessr : il ne correspond pas à la
               géographie réelle de Summoner’s Rift.
@@ -112,10 +97,9 @@ export default function MapsPage() {
       </div>
 
       <p className="mt-6 rounded-2xl border border-emerald-950/10 bg-white/70 p-4 text-sm leading-6 text-slate-600">
-        Le repère posé sur Data Dragon est une réponse de démonstration : aucun
-        score ni événement réel n’est encore calculé. La position montrée sur
-        les alternatives SVG utilise une conversion approximative de 0 à 15 000
-        unités, à valider avant de l’utiliser dans une manche.
+        La conversion directe des coordonnées Riot vers les pixels de cette
+        vignette est approximative ; les scores de jeu utilisent actuellement
+        les coordonnées brutes de Riot.
       </p>
     </main>
   );

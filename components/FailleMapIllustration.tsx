@@ -4,7 +4,7 @@ import { mapPositionToSvgPoint } from "@/lib/map-coordinates";
 type MapVariant = "full" | "minimap";
 
 type FailleMapIllustrationProps = {
-  position: MapPosition;
+  position?: MapPosition;
   variant: MapVariant;
 };
 
@@ -12,14 +12,14 @@ export default function FailleMapIllustration({
   position,
   variant,
 }: FailleMapIllustrationProps) {
-  const marker = mapPositionToSvgPoint(position);
+  const marker = position ? mapPositionToSvgPoint(position) : null;
   const idPrefix = `faille-${variant}`;
   const title =
     variant === "full"
       ? "Carte vectorielle détaillée de toute la Faille"
       : "Mini-carte schématique de la Faille";
   const description =
-    "Carte vue du dessus avec les deux bases, les trois voies, les jungles et la rivière. Une étoile orange marque un événement fictif.";
+    "Carte conceptuelle vue du dessus avec deux bases, trois voies, des zones boisées et une rivière. Cette illustration ne reproduit pas la géographie réelle de Summoner’s Rift.";
 
   return (
     <svg
@@ -191,15 +191,24 @@ export default function FailleMapIllustration({
         </>
       )}
 
-      <g filter={`url(#${idPrefix}-marker-shadow)`}>
-        <circle cx={marker.x} cy={marker.y} r="18" fill="#f6ad35" stroke="#fff4d0" strokeWidth="5" />
-        <path
-          d={`M${marker.x - 7} ${marker.y}h14M${marker.x} ${marker.y - 7}v14`}
-          stroke="#382714"
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-      </g>
+      {marker && (
+        <g filter={`url(#${idPrefix}-marker-shadow)`}>
+          <circle
+            cx={marker.x}
+            cy={marker.y}
+            r="18"
+            fill="#f6ad35"
+            stroke="#fff4d0"
+            strokeWidth="5"
+          />
+          <path
+            d={`M${marker.x - 7} ${marker.y}h14M${marker.x} ${marker.y - 7}v14`}
+            stroke="#382714"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
     </svg>
   );
 }

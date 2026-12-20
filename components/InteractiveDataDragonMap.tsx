@@ -7,6 +7,11 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
+import type { MapPosition } from "@/lib/types";
+import {
+  dataDragonPointToGamePosition,
+  gamePositionToDataDragonPoint,
+} from "@/lib/map-coordinates";
 
 const VIEWBOX_SIZE = 1_000;
 const MIN_ZOOM = 1;
@@ -20,6 +25,14 @@ type Point = {
 type MapView = {
   zoom: number;
   offset: Point;
+};
+
+type InteractiveDataDragonMapProps = {
+  guess?: MapPosition | null;
+  actualPosition?: MapPosition | null;
+  actualPositions?: MapPosition[];
+  canPlaceGuess?: boolean;
+  onGuessChange?: (position: MapPosition | null) => void;
 };
 
 function clamp(value: number, min: number, max: number) {
@@ -51,7 +64,13 @@ function zoomMapView(current: MapView, factor: number, anchor: Point): MapView {
   };
 }
 
-export default function InteractiveDataDragonMap() {
+export default function InteractiveDataDragonMap({
+  guess: controlledGuess,
+  actualPosition,
+  actualPositions,
+  canPlaceGuess = true,
+  onGuessChange,
+}: InteractiveDataDragonMapProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<{
     pointerId: number;
@@ -64,13 +83,30 @@ export default function InteractiveDataDragonMap() {
     zoom: MIN_ZOOM,
     offset: { x: 0, y: 0 },
   });
-  const [guess, setGuess] = useState<Point | null>(null);
+  const [localGuess, setLocalGuess] = useState<Point | null>(null);
   const [keyboardCursor, setKeyboardCursor] = useState<Point>({
     x: VIEWBOX_SIZE / 2,
     y: VIEWBOX_SIZE / 2,
   });
   const [keyboardActive, setKeyboardActive] = useState(false);
   const [announcement, setAnnouncement] = useState("Aucun repère placé.");
+  const guess =
+    onGuessChange === undefined
+      ? localGuess
+      : controlledGuess
+        ? gamePositionToDataDragonPoint(controlledGuess)
+        : null;
+  const actualMarkers = (actualPositions ?? (actualPosition ? [actualPosition] : []))
+    .map(gamePositionToDataDragonPoint);
+  const actualMarker = actualMarkers[0] ?? null;
+
+  function updateGuess(point: Point | null) {
+    if (onGuessChange) {
+      onGuessChange(point ? dataDragonPointToGamePosition(point) : null);
+    } else {
+      setLocalGuess(point);
+    }
+  }
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -179,11 +215,12 @@ export default function InteractiveDataDragonMap() {
     }
 
     if (drag.moved) return;
+    if (!canPlaceGuess) return;
 
     const point = worldPointFromClient(event.clientX, event.clientY);
     if (!point) return;
 
-    setGuess(point);
+    updateGuess(point);
     setKeyboardCursor(point);
     setAnnouncement("Repère placé. Clique ailleurs pour le déplacer.");
   }
@@ -215,11 +252,13 @@ export default function InteractiveDataDragonMap() {
 
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      setGuess(keyboardCursor);
+      if (!canPlaceGuess) return;
+      updateGuess(keyboardCursor);
       setAnnouncement("Repère placé à la position du curseur.");
     } else if (event.key === "Escape") {
       event.preventDefault();
-      setGuess(null);
+      if (!canPlaceGuess) return;
+      updateGuess(null);
       setAnnouncement("Repère effacé.");
     }
   }
@@ -270,10 +309,10 @@ export default function InteractiveDataDragonMap() {
         <button
           type="button"
           onClick={() => {
-            setGuess(null);
+            updateGuess(null);
             setAnnouncement("Repère effacé.");
           }}
-          disabled={!guess}
+          disabled={!guess || !canPlaceGuess}
           className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
         >
           Effacer le repère
@@ -327,6 +366,50 @@ export default function InteractiveDataDragonMap() {
                 strokeWidth="4"
               />
             </g>
+          )}
+          {guess && actualMarker && (
+            <line
+              x1={guess.x}
+              y1={guess.y}
+              x2={actualMarker.x}
+              y2={actualMarker.y}
+              stroke="#fff4d0"
+              strokeWidth="5"
+              strokeDasharray="12 10"
+              aria-hidden="true"
+            />
+          )}
+          {actualMarker && (
+            <>
+              {actualMarkers.map((marker, index) => (
+                <circle
+                  key={index}
+                  cx={marker.x}
+                  cy={marker.y}
+                  r="18"
+                  fill="#14b8a6"
+                  stroke="#e6fffb"
+                  strokeWidth="6"
+                  aria-hidden="true"
+                />
+              ))}
+            <g aria-hidden="true">
+              <circle
+                cx={actualMarker.x}
+                cy={actualMarker.y}
+                r="27"
+                fill="#14b8a6"
+                stroke="#e6fffb"
+                strokeWidth="8"
+              />
+              <path
+                d={`M${actualMarker.x - 11} ${actualMarker.y}h22M${actualMarker.x} ${actualMarker.y - 11}v22`}
+                stroke="#063b35"
+                strokeWidth="7"
+                strokeLinecap="round"
+              />
+            </g>
+            </>
           )}
           {guess && (
             <g aria-hidden="true">

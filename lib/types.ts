@@ -1,37 +1,38 @@
 import type { RiotId } from "@/lib/riot-id";
 
-export type DemoEventType = "death" | "kill";
+export type EventType = "death" | "kill";
 
-export type GameMode = "morts" | "kills";
+export type GameMode = "morts" | "kills" | "mixte";
 
 export type MapPosition = {
   x: number;
   y: number;
 };
 
-export type DemoEvent = {
+export type GameEvent = {
   id: string;
-  type: DemoEventType;
+  matchId: string;
+  type: EventType;
   timestamp: number;
-  opponentChampion: string;
   position: MapPosition;
-};
-
-export type DemoMatch = {
-  matchId: string;
   playerChampion: string;
-  events: DemoEvent[];
+  opponentChampion: string | null;
 };
 
-export type DemoPlayer = {
-  id: string;
+export type MatchSummary = {
+  matchId: string;
+  gameCreation: number;
+  gameDuration: number;
+  queueId: number;
+  playerChampion: string;
+  kills: number;
+  deaths: number;
+  assists: number;
+  win: boolean;
+  events: GameEvent[];
+};
+
+export type PlayerProfile = {
   riotId: RiotId;
-  displayName: string;
-  matches: DemoMatch[];
-};
-
-export type DemoRoundEvent = {
-  matchId: string;
-  playerChampion: string;
-  event: DemoEvent;
+  matches: MatchSummary[];
 };

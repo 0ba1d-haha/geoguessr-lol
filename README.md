@@ -1,51 +1,77 @@
 # FailleGuessr
 
-Application web responsive autour de la localisation d’événements de parties de League of Legends.
+Application web responsive pour retrouver les emplacements des morts et des éliminations d’un joueur dans ses parties récentes de League of Legends.
 
-## Stack technique
+## Fonctionnalités
 
-- Next.js App Router
-- TypeScript
-- Tailwind CSS v4
-- Déploiement prévu sur Vercel
+- Recherche d’un joueur avec son Riot ID (`pseudo#tag`).
+- Chargement des cinq dernières parties, des timelines et des événements sur Summoner’s Rift.
+- Modes morts, kills et mixte ; jusqu’à cinq manches tirées au sort.
+- Réponse sur la vignette officielle Data Dragon : zoom, déplacement, commandes clavier et placement au toucher.
+- Trois indices progressifs, distance, score par manche et récapitulatif.
+- Page de révision d’une partie avec les événements sur la carte et une liste accessible.
+- Aucune donnée fictive ni mode démo. L’API Riot est requise pour le jeu.
+
+La carte `map11` de Data Dragon représente la disposition de la Faille vue du dessus, pas le terrain jouable. La conversion linéaire entre les coordonnées de jeu et la vignette est approximative ; les scores doivent être interprétés comme indicatifs, en particulier près des bords de la carte.
+
+## Stack
+
+- Next.js App Router, React et TypeScript strict.
+- Tailwind CSS v4 pour le style responsive.
+- Riot Games API côté serveur uniquement.
+- Vercel prévu pour l’hébergement.
 
 ## Lancement local
 
 Prérequis : Node.js 20.9 ou supérieur et npm.
+
+1. Crée une clé de développement dans le [portail développeur Riot](https://developer.riotgames.com/). Une clé de développement expire après 24 heures.
+2. Copie `.env.example` vers `.env.local` et renseigne `RIOT_API_KEY` avec ta clé. Ne partage jamais ce fichier et ne le committe pas.
+3. Installe les dépendances et démarre l’application :
 
 ```powershell
 npm install
 npm run dev
 ```
 
-Ouvrir ensuite http://localhost:3000.
+Ouvre http://localhost:3000.
+
+Sans clé valide, les pages de profil et de jeu affichent une erreur explicite ; elles ne basculent pas vers des données de démonstration.
 
 ## Commandes
 
-- `npm run dev` : serveur de développement
-- `npm run lint` : vérification ESLint
-- `npm run build` : compilation de production
-- `npm run start` : lancement de la version compilée
+- `npm run dev` : serveur local
+- `npm run lint` : ESLint
+- `npm run build` : compilation de production et vérification TypeScript
+- `npm run start` : lancer le build de production
 
 ## Structure
 
-- `app/` : routes et styles globaux
-- `components/` : composants d’interface
-- `lib/` : logique et services partagés
-- `data/snapshots/` : profils et événements simulés, importés au build
+- `app/` : accueil, profil, jeu, comparaison de cartes et revue d’une partie
+- `components/` : formulaire Riot ID, carte interactive et session de jeu
+- `lib/riot.ts` : appels Riot côté serveur, validation des réponses et extraction des événements
+- `lib/map-coordinates.ts` : transformation des coordonnées et calcul du score
+- `lib/types.ts` : types de domaine
+- `public/maps/` : vignette Data Dragon de Summoner’s Rift
 
-## Données de démonstration
+## API Riot utilisée
 
-La page d’accueil propose deux profils fictifs de région EUW. Leurs événements simulés permettent de parcourir les choix « mort » et « kill » sans clé ni appel à l’API Riot. Seuls ces profils possèdent des données dans cette version ; un autre Riot ID affiche un message et des liens vers les démos.
+Les appels Match-V5 utilisent le routage régional `europe`. La clé est lue uniquement dans `lib/riot.ts` côté serveur et n’est jamais transmise au navigateur.
 
-Les données sont dans `data/snapshots/` et leurs types de domaine dans `lib/types.ts`. Elles ne représentent pas des parties réelles. La route `/cartes` propose un prototype interactif ; la manche de jeu reste à implémenter.
+1. Account-V1 : Riot ID vers PUUID — `GET /riot/account/v1/accounts/by-riot-id/{gameName}/{tagLine}`
+2. Match-V5 : identifiants des cinq derniers matchs — `GET /lol/match/v5/matches/by-puuid/{puuid}/ids`
+3. Match-V5 : détail du match — `GET /lol/match/v5/matches/{matchId}`
+4. Match-V5 : événements de la timeline — `GET /lol/match/v5/matches/{matchId}/timeline`
 
-La future clé Riot devra rester dans `.env.local` et ne jamais être publiée.
+Les matchs hors Summoner’s Rift sont filtrés. Les réponses sont gardées en mémoire deux minutes pour limiter les appels répétés ; le cache est local au processus serveur. Une recherche peut faire jusqu’à douze requêtes si les cinq derniers matchs sont tous sur la Faille. Respecte les limites de Riot (environ 100 requêtes toutes les deux minutes pour une clé de développement) et attends en cas de réponse 429.
 
-## Comparaison des cartes
+## Déploiement
 
-La route `/cartes` utilise la vignette PNG officielle `map11` de Data Dragon comme carte interactive principale ; deux propositions SVG originales restent visibles comme alternatives. L’image, récupérée depuis la version courante de `versions.json`, permet de zoomer, de se déplacer et de placer un repère à la souris, au toucher ou au clavier. Le repère ne calcule pas encore de score et n’est pas lié à un événement réel.
+Configure `RIOT_API_KEY` comme variable d’environnement serveur sur l’hébergeur, jamais comme variable `NEXT_PUBLIC_*`. Une clé de développement n’est ni durable ni adaptée à un site public. Le déploiement sans données fictives nécessite une clé de production autorisée et un produit enregistré auprès de Riot ; vérifie les [politiques développeur Riot](https://support-developer.riotgames.com/hc/en-us/articles/22698591841939-General-Policies) avant de rendre l’application publique.
 
-La conversion de coordonnées utilisée par les alternatives SVG repose sur une plage approximative de 0 à 15 000 et inverse l’axe Y. Elle reste à valider sur une position connue avant d’être utilisée dans une manche.
+## Confidentialité et limites
 
-Riot indique que Data Dragon est utilisable par les développeurs tiers, mais exige l’enregistrement des produits et le respect de ses politiques. L’utilisation de l’image ne constitue pas une validation du produit par Riot ; vérifier les règles applicables avant le déploiement public.
+- Ne saisis que ton propre Riot ID ou un identifiant dont tu es autorisé à consulter les parties.
+- Les données de compte et de match sont demandées à Riot à la demande ; aucune base utilisateur ni persistance de résultat n’est mise en place.
+- Les coordonnées `x`/`y` des événements sont comparées à une conversion proportionnelle de la vignette Data Dragon. Cette transformation est à valider avec des points de repère connus avant d’interpréter un score comme une mesure exacte.
+- L’application n’est pas affiliée à Riot Games. Les règles d’utilisation des assets Riot et les éventuelles obligations d’enregistrement s’appliquent.

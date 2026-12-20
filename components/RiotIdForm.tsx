@@ -63,7 +63,8 @@ export default function RiotIdForm() {
         {error}
       </p>
       <p className="text-sm text-slate-500">
-        Prototype EUW : aucune requête n’est encore envoyée à Riot.
+        Les parties récentes de la Faille seront chargées depuis l’API officielle
+        de Riot. Ta clé API reste sur le serveur et n’est jamais demandée ici.
       </p>
     </form>
   );
